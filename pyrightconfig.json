@@ -5,6 +5,10 @@
   "venv": ".venv",
   "venvPath": ".",
   "include": [
+    "scripts",
+    "tests"
+  ],
+  "extraPaths": [
     "scripts"
   ],
 

@@ -14,3 +14,7 @@ _*
 
 # generated index
 /site
+
+# local stuff
+/.agents/notes/
+/.agents/handoff
