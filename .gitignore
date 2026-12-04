@@ -1,5 +1,7 @@
 __pycache__
 _*
+!__init__.py
+!__main__.py
 .ruff_cache
 
 # virtual environments
