@@ -1,0 +1,67 @@
+[project]
+name = "whl"
+version = "0.1.0"
+description = "PEP 503 simple index for custom-built Python wheels hosted on Hugging Face"
+readme = "README.md"
+requires-python = ">=3.12.15,<3.13"
+authors = [
+  {name = "Minh-Thien Nguyen", email = "minhnguyent546@gmail.com"},
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://minhnguyent546.github.io/whl/"
+Repository = "https://github.com/minhnguyent546/whl"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.16.9",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 99
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "B",      # flake8-bugbear
+    "C",      # complex-structure
+    "E",      # pycodestyle errors
+    "F",      # pyflakes
+    "I",      # isort
+    "W",      # pycodestyle warnings
+    "PGH003", # blanket-type-ignore (requires `# pyright: ignore[rule]`)
+    "PGH004", # blanket-noqa (requires `# noqa: CODE`)
+    "PLR0402", # manual-from-import (e.g. `from a import b` instead of `import a.b as b`)
+    "RUF013", # implicit-optional
+    "TID251", # banned-api
+    "UP006",  # non-pep585-annotation (e.g. `list[int]` instead of `List[int]`)
+]
+extend-safe-fixes = ["UP006"]
+ignore = [
+    "C901", # complex-structure
+    "E101", # mixed-spaces-and-tabs
+    "E501", # line-too-long
+    "E741", # ambiguous-variable-name
+    "F402", # import-shadowed-by-loop-var
+    "F823", # undefined-local
+]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"typing.cast".msg = "Prefer narrowing or validation. If cast is truly needed, use `# noqa: TID251` with a one-line reason."
+"typing_extensions.cast".msg = "Prefer narrowing or validation. If cast is truly needed, use `# noqa: TID251` with a one-line reason."
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = [
+    "E402", # module-import-not-at-top-of-file
+    "F401", # unused-import
+    "F403", # undefined-local-with-import-star
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
