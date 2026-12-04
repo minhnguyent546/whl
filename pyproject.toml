@@ -18,11 +18,17 @@ Repository = "https://github.com/minhnguyent546/whl"
 
 [dependency-groups]
 dev = [
+    "pytest>=9.0.0",
     "ruff>=0.16.9",
 ]
 
 [tool.uv]
 package = false
+
+[tool.pytest]
+testpaths = ["tests"]
+pythonpath = ["scripts"]
+strict = true
 
 [tool.ruff]
 line-length = 99
