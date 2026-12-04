@@ -1,0 +1,92 @@
+name: Publish index
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-slim
+    steps:
+      - name: Clone the repository
+        uses: actions/checkout@v7
+
+      - name: Install the latest version of uv and set the python version
+        uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4 # v10.1.0
+        with:
+          version: ">=0.13.5"
+          enable-cache: true
+
+      - name: Lint with ruff
+        run: uv run --locked ruff check --output-format=github scripts tests
+
+      - name: Check formatting with ruff
+        run: uv run --locked ruff format --check --output-format=github scripts tests
+
+  test:
+    runs-on: ubuntu-slim
+    steps:
+      - name: Clone the repository
+        uses: actions/checkout@v7
+
+      - name: Install the latest version of uv and set the python version
+        uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4 # v10.1.0
+        with:
+          version: ">=0.13.5"
+          enable-cache: true
+
+      - name: Run tests with pytest
+        run: uv run --locked python -m pytest -v
+
+  build:
+    needs: [lint, test]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-slim
+    steps:
+      - name: Clone the repository
+        uses: actions/checkout@v7
+
+      - name: Install the latest version of uv and set the python version
+        uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4 # v10.1.0
+        with:
+          version: ">=0.13.5"
+          enable-cache: true
+
+      - name: Generate the index
+        env:
+          HF_REPO_ID: ${{ vars.HF_REPO_ID }}
+          INDEX_PATH: ${{ vars.INDEX_PATH }}
+        run: |
+          : "${HF_REPO_ID:?Set the HF_REPO_ID repository variable, e.g. username/wheels}"
+          : "${INDEX_PATH:?Set the INDEX_PATH repository variable, e.g. staging/simple}"
+          uv run --locked python scripts/generate_index.py \
+            --repo_id "$HF_REPO_ID" \
+            --output_dir "site/$INDEX_PATH"
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
