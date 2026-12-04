@@ -64,7 +64,7 @@ jobs:
           INDEX_PATH: ${{ vars.INDEX_PATH }}
         run: |
           : "${HF_REPO_ID:?Set the HF_REPO_ID repository variable, e.g. username/wheels}"
-          : "${INDEX_PATH:?Set the INDEX_PATH repository variable, e.g. staging/simple}"
+          : "${INDEX_PATH:?Set the INDEX_PATH repository variable, e.g. staging}"
           uv run --locked python scripts/generate_index.py \
             --repo_id "$HF_REPO_ID" \
             --output_dir "site/$INDEX_PATH"

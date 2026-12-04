@@ -4,7 +4,7 @@ A static [PEP 503](https://peps.python.org/pep-0503/) simple index for custom-bu
 
 | Index | URL |
 | --- | --- |
-| Staging | `https://minhnguyent546.github.io/whl/staging/simple/` |
+| Staging | `https://minhnguyent546.github.io/whl/staging/` |
 
 ## Install wheels with uv
 
@@ -16,7 +16,7 @@ dependencies = ["flash-attn==2.8.3+cu128torch2.9"]
 
 [[tool.uv.index]]
 name = "custom-wheels"
-url = "https://minhnguyent546.github.io/whl/staging/simple/"
+url = "https://minhnguyent546.github.io/whl/staging/"
 explicit = true
 
 [tool.uv.sources]
